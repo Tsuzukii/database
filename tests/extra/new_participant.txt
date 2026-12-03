@@ -1,0 +1,13 @@
+// T2 only read site 2 and commits after it fails. T1 first writes while
+// site 2 is down, then writes again after recovery. All copies finish at 42.
+fail(2)
+begin(T1)
+W(T1,x4,41)
+recover(2)
+begin(T2)
+R(T2,x1)
+fail(2)
+end(T2)
+recover(2)
+W(T1,x4,42)
+end(T1)

@@ -1,0 +1,14 @@
+// T1 and T2 wait for site 2. At recovery, T2 reads its old snapshot
+// between T1's write and T1's own read. Both queued ends then commit.
+fail(2)
+begin(T1)
+begin(T2)
+W(T1,x1,-7)
+R(T2,x1)
+R(T1,x1)
+end(T1)
+end(T2)
+recover(2)
+begin(T3)
+R(T3,x1)
+end(T3)

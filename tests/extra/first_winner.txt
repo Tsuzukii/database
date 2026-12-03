@@ -1,0 +1,14 @@
+// T9 overlaps two successive writers. Its reason names T1, the first
+// committer that replaced T9's snapshot. T2's later value remains visible.
+begin(T9)
+begin(T1)
+W(T1,x2,21)
+end(T1)
+begin(T2)
+W(T2,x2,22)
+end(T2)
+W(T9,x2,90)
+end(T9)
+begin(T3)
+R(T3,x2)
+end(T3)

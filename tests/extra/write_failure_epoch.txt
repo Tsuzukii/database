@@ -1,0 +1,14 @@
+// T1 reads both private writes. Its first write at site 2 was lost.
+// The dump remains at initial values, and T1 aborts even after writing again.
+begin(T1)
+W(T1,x2,7)
+fail(2)
+R(T1,x2)
+recover(2)
+W(T1,x2,8)
+R(T1,x2)
+dump()
+end(T1)
+begin(T2)
+R(T2,x2)
+end(T2)

@@ -1,0 +1,14 @@
+// T1 and T2 commit. Read-only T3 observes T1 on x2 and the old x6.
+// T1 ->WR T3 ->RW T2 ->RW T1 forces T3 to abort.
+begin(T2)
+begin(T1)
+R(T2,x4)
+W(T1,x4,41)
+W(T1,x2,21)
+end(T1)
+begin(T3)
+R(T3,x2)
+R(T3,x6)
+W(T2,x6,61)
+end(T2)
+end(T3)

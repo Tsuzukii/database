@@ -1,0 +1,16 @@
+// T2 reads T1's x1 and replaces T1's x2. Both WR and WW connect T1 to T2.
+// T3 reads the original x1 and replaces the x4 read by T2, closing the cycle.
+// T3 must abort, leaving x1=11, x2=23 and x4=40.
+begin(T3)
+begin(T1)
+W(T1,x1,11)
+W(T1,x2,22)
+end(T1)
+begin(T2)
+R(T2,x1)
+W(T2,x2,23)
+R(T2,x4)
+end(T2)
+R(T3,x1)
+W(T3,x4,41)
+end(T3)
